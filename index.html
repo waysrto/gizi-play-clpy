@@ -1,0 +1,120 @@
+<!--  waysrto -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Permainan Gizi Seimbang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<style>
+.judul-img{
+    margin-top: 4px;
+    margin-bottom: -40px;
+
+    width: 350px;
+    max-width: 90%;
+
+    transform: scaleX(1.1);
+
+    filter: drop-shadow(4px 4px 0 #000);
+
+    animation: pop 0.7s ease-out;
+}
+
+@keyframes pop{
+    from{
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+</style>
+
+<img src="assets/judul.png" class="judul-img" alt="GIZIPLAY">
+
+<div class="plate-container">
+    <img src="assets/piring.png" id="plate">
+
+    <div class="zone" id="zone-karbo" data-zone="karbo"></div>
+    <div class="zone" id="zone-protein" data-zone="protein"></div>
+    <div class="zone" id="zone-buah" data-zone="buah"></div>
+    <div class="zone" id="zone-sayur" data-zone="sayur"></div>
+</div>
+
+<img src="assets/pilih.png" class="pilih-img" alt="Pilih makanan">
+
+
+<div class="food-container">
+
+    <!-- KARBO -->
+    <img src="assets/jagung.png"   class="food" data-type="karbo" data-size="200px" draggable="true">
+    <img src="assets/kentang.png"  class="food" data-type="karbo" data-size="200px" draggable="true">
+    <img src="assets/nasimerah.png"class="food" data-type="karbo" data-size="200px" draggable="true">
+    <img src="assets/singkong.png" class="food" data-type="karbo" data-size="200px" draggable="true">
+    <img src="assets/ubi.png"      class="food" data-type="karbo" data-size="200px" draggable="true">
+    <img src="assets/nasi.png"     class="food" data-type="karbo" data-size="200px" draggable="true">
+    <img src="assets/gandum.png"   class="food" data-type="karbo" data-size="200px" draggable="true">
+    <img src="assets/karbo1.png"   class="food" data-type="karbo" data-size="200px" draggable="true">
+
+    <!-- PROTEIN -->
+    <img src="assets/daging.png" class="food" data-type="protein" data-size="160px" draggable="true">
+    <img src="assets/ikan.png"   class="food" data-type="protein" data-size="160px" draggable="true">
+    <img src="assets/tahu.png"   class="food" data-type="protein" data-size="160px" draggable="true">
+    <img src="assets/telur.png"  class="food" data-type="protein" data-size="160px" draggable="true">
+    <img src="assets/tempe.png"  class="food" data-type="protein" data-size="160px" draggable="true">
+    <img src="assets/udang.png"  class="food" data-type="protein" data-size="160px" draggable="true">
+    <img src="assets/ayam.png"   class="food" data-type="protein" data-size="160px" draggable="true">
+    <img src="assets/cumi.png"   class="food" data-type="protein" data-size="160px" draggable="true">
+
+    <!-- SAYUR -->
+    <img src="assets/bayam.png"        class="food" data-type="sayur" data-size="200px" draggable="true">
+    <img src="assets/kembangkol.png"   class="food" data-type="sayur" data-size="200px" draggable="true">
+    <img src="assets/selada.png"       class="food" data-type="sayur" data-size="200px" draggable="true">
+    <img src="assets/terong.png"       class="food" data-type="sayur" data-size="200px" draggable="true">
+    <img src="assets/wortel.png"       class="food" data-type="sayur" data-size="200px" draggable="true">
+    <img src="assets/pakcoy.png"       class="food" data-type="sayur" data-size="200px" draggable="true">
+    <img src="assets/kangkung.png"     class="food" data-type="sayur" data-size="200px" draggable="true">
+    <img src="assets/sayurhijau.png"   class="food" data-type="sayur" data-size="200px" draggable="true">
+
+    <!-- BUAH -->
+    <img src="assets/apel.png"     class="food" data-type="buah" data-size="150px" draggable="true">
+    <img src="assets/jeruk.png"    class="food" data-type="buah" data-size="150px" draggable="true">
+    <img src="assets/melon.png"    class="food" data-type="buah" data-size="150px" draggable="true">
+    <img src="assets/pepaya.png"   class="food" data-type="buah" data-size="150px" draggable="true">
+    <img src="assets/pisang.png"   class="food" data-type="buah" data-size="150px" draggable="true">
+    <img src="assets/pir.png"      class="food" data-type="buah" data-size="150px" draggable="true">
+    <img src="assets/anggur.png"   class="food" data-type="buah" data-size="150px" draggable="true">
+    <img src="assets/semangka.png" class="food" data-type="buah" data-size="150px" draggable="true">
+
+</div>
+
+<img src="assets/reset.png" id="resetBtn" class="reset-img" alt="Reset">
+
+
+<div id="notif" class="hidden"></div>
+
+<audio id="bgm" src="assets/sound/backsound.mp3" loop autoplay></audio>
+<audio id="sfx-success" src="assets/sound/success.mp3"></audio>
+<audio id="sfx-failed" src="assets/sound/failed.mp3"></audio>
+<audio id="sfx-berhasil" src="assets/sound/berhasil.mp3"></audio>
+
+<div id="winPopup" class="hidden popup">
+    <div class="popup-box">
+        <h2>
+            <span id="finalStars">⭐⭐⭐⭐⭐</span>
+        </h2>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+
+
+</html>
+
